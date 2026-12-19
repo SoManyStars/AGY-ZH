@@ -1,0 +1,1954 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080, initial-scale=1.0" />
+<title>AGY-ZH Keynote Promo</title>
+<style>
+  :root {
+    --blue: #1A73E8;
+    --blue-soft: #E8F0FE;
+    --blue-border: #C2D7FA;
+    --green: #1E8E3E;
+    --green-soft: #E6F4EA;
+    --green-border: #BCE3C6;
+    --amber: #F9AB00;
+    --amber-dark: #B06000;
+    --amber-soft: #FEF7E0;
+    --amber-border: #FCE09B;
+    --red: #D93025;
+    --red-soft: #FCE8E6;
+    --red-border: #F5C2BE;
+    --ink: #111827;
+    --ink-2: #1F2937;
+    --muted: #5F6368;
+    --subtle: #80868B;
+    --surface: #F1F5F9;
+    --border: #E2E8F0;
+    --canvas: #F8FAFC;
+    --sans: "Microsoft YaHei UI", "PingFang SC", "Segoe UI", sans-serif;
+    --mono: "Cascadia Code", "Consolas", monospace;
+    --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.04), 0 1px 2px rgba(15, 23, 42, 0.03);
+    --shadow-md: 0 14px 36px rgba(15, 23, 42, 0.06), 0 4px 12px rgba(15, 23, 42, 0.04);
+    --shadow-lg: 0 24px 60px rgba(15, 23, 42, 0.09), 0 8px 20px rgba(15, 23, 42, 0.04);
+    --shadow-blue: 0 18px 42px rgba(26, 115, 232, 0.28), 0 6px 14px rgba(26, 115, 232, 0.16);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html, body {
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+    background: #FFFFFF;
+    color: var(--ink);
+    font-family: var(--sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: geometricPrecision;
+  }
+
+  #stage {
+    position: relative;
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+    background: linear-gradient(160deg, #FFFFFF 0%, #F9FBFF 52%, #F8FAFC 100%);
+  }
+
+  /* Ambient soft Keynote radial gradients */
+  .orb {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+    will-change: transform;
+  }
+  #orb-blue {
+    width: 1120px;
+    height: 1120px;
+    left: -260px;
+    top: -320px;
+    background: radial-gradient(circle, rgba(26, 115, 232, 0.095) 0%, rgba(26, 115, 232, 0.03) 42%, rgba(255, 255, 255, 0) 70%);
+  }
+  #orb-mint {
+    width: 1060px;
+    height: 1060px;
+    right: -280px;
+    bottom: -360px;
+    background: radial-gradient(circle, rgba(30, 142, 62, 0.085) 0%, rgba(30, 142, 62, 0.025) 45%, rgba(255, 255, 255, 0) 72%);
+  }
+  #orb-amber {
+    width: 900px;
+    height: 900px;
+    right: 120px;
+    top: -360px;
+    background: radial-gradient(circle, rgba(249, 171, 0, 0.075) 0%, rgba(249, 171, 0, 0.02) 44%, rgba(255, 255, 255, 0) 70%);
+  }
+
+  /* Subtle dot grid texture */
+  .bg-grid {
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(148, 163, 184, 0.16) 1.25px, transparent 1.25px);
+    background-size: 40px 40px;
+    mask-image: radial-gradient(ellipse 80% 78% at 50% 50%, rgba(0, 0, 0, 0.45) 0%, rgba(0, 0, 0, 0) 100%);
+    -webkit-mask-image: radial-gradient(ellipse 80% 78% at 50% 50%, rgba(0, 0, 0, 0.45) 0%, rgba(0, 0, 0, 0) 100%);
+    pointer-events: none;
+  }
+
+  /* Minimal Keynote top chrome */
+  #topbar {
+    position: absolute;
+    top: 40px;
+    left: 72px;
+    right: 72px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 50;
+    pointer-events: none;
+  }
+  #brand-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 18px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+  }
+  .g-dots {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .g-dots i {
+    display: block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+  }
+  #brand-chip span {
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: var(--ink);
+  }
+  #scene-counter {
+    font-family: var(--mono);
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--muted);
+    background: rgba(255, 255, 255, 0.82);
+    border: 1px solid var(--border);
+    padding: 7px 16px;
+    border-radius: 999px;
+    box-shadow: var(--shadow-sm);
+    letter-spacing: 0.06em;
+  }
+
+  /* Scene layers */
+  .scene {
+    position: absolute;
+    inset: 0;
+    padding: 112px 104px 84px 104px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    will-change: transform, opacity;
+  }
+
+  /* Shared typography & card primitives */
+  .kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 24px;
+    border-radius: 999px;
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    margin-bottom: 24px;
+    border: 1px solid transparent;
+  }
+  .kicker-blue {
+    background: var(--blue-soft);
+    color: var(--blue);
+    border-color: var(--blue-border);
+  }
+  .kicker-green {
+    background: var(--green-soft);
+    color: var(--green);
+    border-color: var(--green-border);
+  }
+  .kicker-red {
+    background: var(--red-soft);
+    color: var(--red);
+    border-color: var(--red-border);
+  }
+  .kicker-amber {
+    background: var(--amber-soft);
+    color: var(--amber-dark);
+    border-color: var(--amber-border);
+  }
+
+  .headline {
+    font-size: 62px;
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    text-align: center;
+  }
+  .headline .accent-blue { color: var(--blue); }
+  .headline .accent-green { color: var(--green); }
+  .headline .accent-red { color: var(--red); }
+
+  .card {
+    background: #FFFFFF;
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    box-shadow: var(--shadow-md);
+  }
+
+  .mono {
+    font-family: var(--mono);
+  }
+
+  /* ================= SCENE 1: Pain Points ================= */
+  #s1-head-wrap {
+    text-align: center;
+    margin-bottom: 62px;
+  }
+  #s1-title-1 {
+    font-size: 54px;
+    font-weight: 700;
+    color: var(--muted);
+    letter-spacing: -0.015em;
+    margin-bottom: 14px;
+  }
+  #s1-title-2 {
+    font-size: 68px;
+    font-weight: 800;
+    color: var(--ink);
+    letter-spacing: -0.025em;
+  }
+  #s1-title-2 .hl {
+    color: var(--red);
+    position: relative;
+  }
+  .pain-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 34px;
+    width: 100%;
+    max-width: 1620px;
+  }
+  .pain-card {
+    padding: 44px 40px 42px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    position: relative;
+    overflow: hidden;
+  }
+  .pain-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 5px;
+  }
+  .pain-card.c-blue::before { background: var(--blue); }
+  .pain-card.c-amber::before { background: var(--amber); }
+  .pain-card.c-red::before { background: var(--red); }
+
+  .icon-badge {
+    width: 68px;
+    height: 68px;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .icon-blue { background: var(--blue-soft); color: var(--blue); }
+  .icon-green { background: var(--green-soft); color: var(--green); }
+  .icon-amber { background: var(--amber-soft); color: var(--amber-dark); }
+  .icon-red { background: var(--red-soft); color: var(--red); }
+
+  .pain-title {
+    font-size: 32px;
+    font-weight: 800;
+    color: var(--ink);
+    line-height: 1.3;
+  }
+  .pain-desc {
+    font-size: 24px;
+    font-weight: 500;
+    color: var(--muted);
+    line-height: 1.55;
+  }
+  .inline-code {
+    font-family: var(--mono);
+    font-size: 0.9em;
+    font-weight: 600;
+    background: var(--surface);
+    color: var(--ink-2);
+    padding: 2px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+  }
+  .pain-tag {
+    margin-top: 6px;
+    align-self: flex-start;
+    font-size: 19px;
+    font-weight: 700;
+    padding: 7px 16px;
+    border-radius: 999px;
+  }
+
+  /* ================= SCENE 2: Hero Reveal ================= */
+  #s2-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 30px;
+    border-radius: 999px;
+    background: #FFFFFF;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--ink-2);
+    margin-bottom: 30px;
+  }
+  #s2-hero-word {
+    font-size: 178px;
+    font-weight: 900;
+    letter-spacing: -0.04em;
+    line-height: 1.02;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  #s2-hero-word .zh-part {
+    color: var(--blue);
+  }
+  #s2-subtitle {
+    font-size: 40px;
+    font-weight: 600;
+    color: var(--muted);
+    letter-spacing: 0.02em;
+    margin-bottom: 62px;
+  }
+  .metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 28px;
+    width: 100%;
+    max-width: 1640px;
+  }
+  .metric-card {
+    padding: 38px 30px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    position: relative;
+  }
+  .metric-num {
+    font-size: 74px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.08;
+    font-variant-numeric: tabular-nums;
+  }
+  .metric-label {
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .metric-sub {
+    font-size: 19px;
+    font-weight: 500;
+    color: var(--muted);
+  }
+  .metric-bar {
+    width: 48px;
+    height: 5px;
+    border-radius: 999px;
+    margin-top: 4px;
+  }
+
+  /* ================= SCENE 3: Disambiguation ================= */
+  .disambig-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+    width: 100%;
+    max-width: 1660px;
+    margin-top: 48px;
+  }
+  .dis-card {
+    padding: 34px 38px;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    min-height: 228px;
+    justify-content: center;
+  }
+  .dis-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .dis-term {
+    font-family: var(--mono);
+    font-size: 29px;
+    font-weight: 700;
+    color: var(--ink);
+    background: var(--surface);
+    padding: 8px 18px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+  }
+  .dis-tag {
+    font-size: 18px;
+    font-weight: 700;
+    padding: 6px 14px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .dis-dual-row {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: nowrap;
+  }
+  .ctx-pill {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 18px 24px;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    background: var(--canvas);
+  }
+  .ctx-pill .ctx-k {
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--muted);
+  }
+  .ctx-pill .ctx-v {
+    font-size: 32px;
+    font-weight: 800;
+  }
+  .ba-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .ba-bad {
+    font-size: 24px;
+    font-weight: 600;
+    color: var(--red);
+    text-decoration: line-through;
+    text-decoration-thickness: 2.5px;
+    background: var(--red-soft);
+    border: 1px solid var(--red-border);
+    padding: 14px 20px;
+    border-radius: 14px;
+    white-space: nowrap;
+  }
+  .ba-arrow {
+    color: var(--subtle);
+    flex-shrink: 0;
+  }
+  .ba-good {
+    font-size: 25px;
+    font-weight: 800;
+    color: var(--green);
+    background: var(--green-soft);
+    border: 1px solid var(--green-border);
+    padding: 14px 22px;
+    border-radius: 14px;
+    flex: 1;
+    text-align: center;
+    white-space: nowrap;
+  }
+  .mix-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+  }
+  .mix-chip {
+    font-size: 23px;
+    font-weight: 700;
+    padding: 12px 20px;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    background: var(--canvas);
+    color: var(--ink);
+  }
+  .mix-chip strong { color: var(--blue); }
+  .mix-chip-keep {
+    font-family: var(--mono);
+    font-size: 21px;
+    font-weight: 700;
+    padding: 12px 18px;
+    border-radius: 14px;
+    background: var(--blue-soft);
+    border: 1px solid var(--blue-border);
+    color: var(--blue);
+  }
+
+  /* ================= SCENE 4: 3-Layer Architecture ================= */
+  .arch-wrap {
+    position: relative;
+    width: 100%;
+    max-width: 1680px;
+    margin-top: 54px;
+    display: flex;
+    align-items: stretch;
+    justify-content: space-between;
+    gap: 0;
+  }
+  .arch-card {
+    width: 492px;
+    padding: 44px 38px 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    position: relative;
+    z-index: 2;
+  }
+  .arch-connector {
+    width: 102px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 1;
+  }
+  .layer-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    align-self: flex-start;
+    padding: 8px 18px;
+    border-radius: 999px;
+    font-family: var(--mono);
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+  }
+  .arch-title {
+    font-size: 36px;
+    font-weight: 800;
+    color: var(--ink);
+    letter-spacing: -0.015em;
+  }
+  .arch-desc {
+    font-size: 23px;
+    font-weight: 500;
+    color: var(--muted);
+    line-height: 1.55;
+    flex: 1;
+  }
+  .arch-foot {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 6px;
+  }
+  .mini-tag {
+    font-size: 18px;
+    font-weight: 700;
+    padding: 6px 14px;
+    border-radius: 10px;
+    background: var(--surface);
+    color: var(--ink-2);
+    border: 1px solid var(--border);
+  }
+  .arch-bottom-strip {
+    margin-top: 40px;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+  .trust-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 13px 26px;
+    border-radius: 999px;
+    background: #FFFFFF;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--ink-2);
+  }
+
+  /* ================= SCENE 5: Hot-Reload Demo ================= */
+  .hot-stage {
+    width: 100%;
+    max-width: 1680px;
+    margin-top: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+  }
+  .window-card {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    height: 492px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    z-index: 2;
+  }
+  .win-chrome {
+    height: 54px;
+    padding: 0 22px;
+    background: #F8FAFC;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .win-dot {
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+  }
+  .win-title {
+    margin-left: 10px;
+    font-family: var(--mono);
+    font-size: 19px;
+    font-weight: 600;
+    color: var(--muted);
+  }
+  .win-badge {
+    margin-left: auto;
+    font-size: 16px;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 999px;
+  }
+  .editor-body {
+    flex: 1;
+    padding: 28px 30px;
+    background: #FBFCFE;
+    font-family: var(--mono);
+    font-size: 23px;
+    line-height: 1.78;
+    color: var(--ink-2);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .code-line {
+    display: flex;
+    align-items: center;
+    white-space: pre;
+  }
+  .ln {
+    width: 40px;
+    color: #94A3B8;
+    font-size: 19px;
+    user-select: none;
+  }
+  .tok-key { color: var(--blue); font-weight: 700; }
+  .tok-str { color: var(--green); font-weight: 700; }
+  .tok-cmt { color: #94A3B8; }
+  .tok-punc { color: #64748B; }
+  .edit-line {
+    background: rgba(26, 115, 232, 0.08);
+    border-left: 4px solid var(--blue);
+    border-radius: 6px;
+    padding-right: 10px;
+    margin-left: -8px;
+    padding-left: 4px;
+  }
+  .caret {
+    display: inline-block;
+    width: 3px;
+    height: 28px;
+    background: var(--blue);
+    vertical-align: -5px;
+    margin-left: 2px;
+  }
+  .editor-hint {
+    padding: 14px 26px;
+    border-top: 1px solid var(--border);
+    background: #FFFFFF;
+    font-size: 19px;
+    font-weight: 600;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  /* Center Ctrl+R tactile keycap */
+  .keycap-hub {
+    width: 244px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    position: relative;
+    z-index: 1;
+  }
+  #key-ripple {
+    position: absolute;
+    width: 210px;
+    height: 210px;
+    border-radius: 50%;
+    border: 4px solid var(--blue);
+    opacity: 0;
+    pointer-events: none;
+  }
+  #key-group {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    position: relative;
+    z-index: 2;
+  }
+  .keycap {
+    background: linear-gradient(180deg, #FFFFFF 0%, #F1F5F9 100%);
+    border: 2px solid #CBD5E1;
+    border-bottom: 8px solid #94A3B8;
+    border-radius: 18px;
+    padding: 20px 26px;
+    font-family: var(--mono);
+    font-size: 32px;
+    font-weight: 800;
+    color: var(--ink);
+    box-shadow: 0 12px 24px rgba(15, 23, 42, 0.08);
+    line-height: 1;
+  }
+  .key-plus {
+    font-size: 32px;
+    font-weight: 800;
+    color: var(--muted);
+  }
+  #key-status {
+    font-size: 20px;
+    font-weight: 700;
+    padding: 8px 18px;
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--muted);
+    border: 1px solid var(--border);
+    white-space: nowrap;
+  }
+
+  /* Right mockup UI */
+  .mock-body {
+    flex: 1;
+    padding: 32px 34px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: #FFFFFF;
+  }
+  .mock-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .mock-title {
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--ink);
+  }
+  .mock-row {
+    padding: 22px 24px;
+    border-radius: 18px;
+    border: 1.5px solid var(--border);
+    background: var(--canvas);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .mock-row-active {
+    border-width: 2px;
+  }
+  .mock-row-name {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .mock-row-sub {
+    font-size: 18px;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+  .mock-select {
+    font-size: 24px;
+    font-weight: 800;
+    padding: 12px 22px;
+    border-radius: 14px;
+    border: 1.5px solid var(--blue-border);
+    background: var(--blue-soft);
+    color: var(--blue);
+    white-space: nowrap;
+    min-width: 196px;
+    text-align: center;
+  }
+  .mock-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 19px;
+    font-weight: 600;
+    color: var(--muted);
+  }
+
+  /* ================= SCENE 6: Portable & Anti-Update ================= */
+  .s6-layout {
+    width: 100%;
+    max-width: 1660px;
+    margin-top: 46px;
+    display: flex;
+    flex-direction: column;
+    gap: 38px;
+  }
+  .folder-card {
+    padding: 34px 40px 36px;
+  }
+  .folder-head {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 26px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--border);
+  }
+  .folder-name {
+    font-family: var(--mono);
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .folder-pill {
+    margin-left: auto;
+    font-size: 19px;
+    font-weight: 700;
+    padding: 7px 18px;
+    border-radius: 999px;
+    background: var(--green-soft);
+    color: var(--green);
+    border: 1px solid var(--green-border);
+  }
+  .scripts-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+  }
+  .script-tile {
+    padding: 24px 22px;
+    border-radius: 18px;
+    background: var(--canvas);
+    border: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .script-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .script-name {
+    font-family: var(--mono);
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .script-desc {
+    font-size: 19px;
+    font-weight: 500;
+    color: var(--muted);
+    line-height: 1.4;
+  }
+
+  /* 4-step anti-update timeline */
+  .timeline-card {
+    padding: 36px 46px 38px;
+    position: relative;
+  }
+  .tl-label {
+    font-size: 21px;
+    font-weight: 700;
+    color: var(--muted);
+    margin-bottom: 28px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .tl-track {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 26px;
+  }
+  .tl-line-bg {
+    position: absolute;
+    top: 30px;
+    left: 12%;
+    right: 12%;
+    height: 6px;
+    border-radius: 999px;
+    background: #E2E8F0;
+    z-index: 0;
+  }
+  .tl-line-fill {
+    position: absolute;
+    top: 30px;
+    left: 12%;
+    width: 0%;
+    max-width: 76%;
+    height: 6px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--blue), var(--green));
+    z-index: 1;
+  }
+  .tl-step {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 14px;
+  }
+  .tl-node {
+    width: 66px;
+    height: 66px;
+    border-radius: 50%;
+    background: #FFFFFF;
+    border: 4px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--mono);
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--muted);
+    box-shadow: var(--shadow-sm);
+  }
+  .tl-step-title {
+    font-size: 26px;
+    font-weight: 800;
+    color: var(--ink);
+  }
+  .tl-step-sub {
+    font-size: 19px;
+    font-weight: 500;
+    color: var(--muted);
+  }
+
+  /* ================= SCENE 7: Closing Lockup ================= */
+  #s7-dots {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 28px;
+  }
+  #s7-dots i {
+    display: block;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+  }
+  #s7-logo {
+    font-size: 186px;
+    font-weight: 900;
+    letter-spacing: -0.04em;
+    line-height: 1.0;
+    color: var(--ink);
+    margin-bottom: 22px;
+  }
+  #s7-logo .zh-part {
+    color: var(--blue);
+  }
+  #s7-subtitle {
+    font-size: 38px;
+    font-weight: 600;
+    color: var(--muted);
+    margin-bottom: 52px;
+    letter-spacing: 0.015em;
+  }
+  #s7-cta {
+    position: relative;
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    gap: 18px;
+    padding: 28px 58px;
+    border-radius: 999px;
+    background: var(--blue);
+    color: #FFFFFF;
+    font-size: 36px;
+    font-weight: 800;
+    letter-spacing: 0.015em;
+    box-shadow: var(--shadow-blue);
+    margin-bottom: 48px;
+  }
+  #s7-cta-sheen {
+    position: absolute;
+    top: -20%;
+    left: -40%;
+    width: 32%;
+    height: 140%;
+    background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.28) 50%, rgba(255,255,255,0) 100%);
+    transform: skewX(-22deg);
+    pointer-events: none;
+  }
+  #s7-footer {
+    font-size: 23px;
+    font-weight: 600;
+    color: var(--subtle);
+    letter-spacing: 0.03em;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+  }
+  #s7-footer .sep {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #CBD5E1;
+  }
+
+  /* Bottom Keynote progress hairline */
+  #progress-track {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 4px;
+    background: rgba(226, 232, 240, 0.7);
+    z-index: 60;
+  }
+  #progress-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--blue);
+  }
+</style>
+</head>
+<body>
+<div id="stage">
+  <!-- Ambient pastel radial gradients -->
+  <div class="orb" id="orb-blue"></div>
+  <div class="orb" id="orb-mint"></div>
+  <div class="orb" id="orb-amber"></div>
+  <div class="bg-grid"></div>
+
+  <!-- Minimal top bar -->
+  <div id="topbar">
+    <div id="brand-chip">
+      <div class="g-dots">
+        <i style="background:#1A73E8"></i>
+        <i style="background:#D93025"></i>
+        <i style="background:#F9AB00"></i>
+        <i style="background:#1E8E3E"></i>
+      </div>
+      <span>AGY-ZH</span>
+    </div>
+    <div id="scene-counter">01 / 07</div>
+  </div>
+
+  <!-- ================= SCENE 1 (0 - 9s): Pain Points ================= -->
+  <section class="scene" id="scene-1">
+    <div id="s1-head-wrap">
+      <div id="s1-title-1">Antigravity 很好用</div>
+      <div id="s1-title-2">但全英文，每次更新汉化还<span class="hl">失效</span>？</div>
+    </div>
+    <div class="pain-grid">
+      <div class="card pain-card c-blue" id="s1-c1">
+        <div class="icon-badge icon-blue">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/>
+            <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/>
+            <line x1="1" y1="1" x2="23" y2="23"/>
+          </svg>
+        </div>
+        <div class="pain-title">官方隐藏了内置中文</div>
+        <div class="pain-desc">安装包已内置完整的 <span class="inline-code">zh-CN</span> 语言包资源，但界面默认未对用户开放。</div>
+        <div class="pain-tag icon-blue">白白浪费原生译文</div>
+      </div>
+
+      <div class="card pain-card c-amber" id="s1-c2">
+        <div class="icon-badge icon-amber">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="23 4 23 10 17 10"/>
+            <polyline points="1 20 1 14 7 14"/>
+            <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>
+          </svg>
+        </div>
+        <div class="pain-title">自动更新覆盖 app.asar</div>
+        <div class="pain-desc">每次版本升级都会静默替换核心包，传统手动替换补丁瞬间清零。</div>
+        <div class="pain-tag icon-amber">升级一次重折腾一次</div>
+      </div>
+
+      <div class="card pain-card c-red" id="s1-c3">
+        <div class="icon-badge icon-red">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+            <line x1="12" y1="9" x2="12" y2="13"/>
+            <line x1="12" y1="17" x2="12.01" y2="17"/>
+          </svg>
+        </div>
+        <div class="pain-title">机翻生硬 + 短词误伤</div>
+        <div class="pain-desc">缺乏源码语境，把菜单词当通用词替换，甚至误改代码、变量和提示词。</div>
+        <div class="pain-tag icon-red">越汉化越难读懂</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SCENE 2 (9 - 18s): Hero Reveal ================= -->
+  <section class="scene" id="scene-2">
+    <div id="s2-badge">
+      <div class="g-dots">
+        <i style="background:#1A73E8"></i>
+        <i style="background:#D93025"></i>
+        <i style="background:#F9AB00"></i>
+        <i style="background:#1E8E3E"></i>
+      </div>
+      <span>开源免费 · Windows 绿色版</span>
+    </div>
+    <div id="s2-hero-word"><span>AGY-</span><span class="zh-part">ZH</span></div>
+    <div id="s2-subtitle">Antigravity 上下文精修汉化工具</div>
+    <div class="metrics-grid">
+      <div class="card metric-card" id="s2-m1">
+        <div class="metric-num" style="color:var(--blue)" id="s2-n1">7,311</div>
+        <div class="metric-label">官方原生词条直出</div>
+        <div class="metric-sub">完整启用内置 zh-CN.json</div>
+        <div class="metric-bar" style="background:var(--blue)"></div>
+      </div>
+      <div class="card metric-card" id="s2-m2">
+        <div class="metric-num" style="color:var(--green)" id="s2-n2">400</div>
+        <div class="metric-label">源码语境精修</div>
+        <div class="metric-sub">逐条核对真实 UI 含义</div>
+        <div class="metric-bar" style="background:var(--green)"></div>
+      </div>
+      <div class="card metric-card" id="s2-m3">
+        <div class="metric-num" style="color:var(--amber-dark)" id="s2-n3">168</div>
+        <div class="metric-label">硬编码多词补全</div>
+        <div class="metric-sub">精准覆盖未国际化的短语</div>
+        <div class="metric-bar" style="background:var(--amber)"></div>
+      </div>
+      <div class="card metric-card" id="s2-m4">
+        <div class="metric-num" style="color:var(--green)" id="s2-n4">0</div>
+        <div class="metric-label">单词误伤</div>
+        <div class="metric-sub">代码 / 终端 / AI 回复隔离</div>
+        <div class="metric-bar" style="background:var(--red)"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SCENE 3 (18 - 31s): Disambiguation ================= -->
+  <section class="scene" id="scene-3">
+    <div class="kicker kicker-blue" id="s3-kicker">源码级语义校对</div>
+    <h1 class="headline" id="s3-title">结合源码上下文，彻底消除翻译<span class="accent-blue">歧义</span></h1>
+
+    <div class="disambig-grid">
+      <!-- Card 1: Dual context Global -->
+      <div class="card dis-card" id="s3-d1">
+        <div class="dis-top">
+          <div class="dis-term">Global</div>
+          <div class="dis-tag icon-blue">一词多义 · 精准分流</div>
+        </div>
+        <div class="dis-dual-row">
+          <div class="ctx-pill">
+            <span class="ctx-k">地区设置</span>
+            <span class="ctx-v" style="color:var(--blue)">全球</span>
+          </div>
+          <div class="ctx-pill">
+            <span class="ctx-k">作用域设置</span>
+            <span class="ctx-v" style="color:var(--green)">全局</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2: Request Review / Always Proceed -->
+      <div class="card dis-card" id="s3-d2">
+        <div class="dis-top">
+          <div class="dis-term" style="font-size:24px">Request Review / Always Proceed</div>
+          <div class="dis-tag icon-green">权限策略</div>
+        </div>
+        <div class="ba-row">
+          <div class="ba-bad">请求审查 / 总是直接继续</div>
+          <svg class="ba-arrow" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          <div class="ba-good">执行前确认 / 自动执行（免确认）</div>
+        </div>
+      </div>
+
+      <!-- Card 3: Open (PR) / Stage (View) -->
+      <div class="card dis-card" id="s3-d3">
+        <div class="dis-top">
+          <div class="dis-term" style="font-size:25px">Open (PR) / Stage (View)</div>
+          <div class="dis-tag icon-amber">高频误译修正</div>
+        </div>
+        <div class="ba-row">
+          <div class="ba-bad">已开启 / 舞台</div>
+          <svg class="ba-arrow" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          <div class="ba-good">未关闭 / 舞台视图</div>
+        </div>
+      </div>
+
+      <!-- Card 4: Mixed English/Chinese convention -->
+      <div class="card dis-card" id="s3-d4">
+        <div class="dis-top">
+          <div style="font-size:29px;font-weight:800;color:var(--ink)">开发者中英混排统一</div>
+          <div class="dis-tag icon-blue">母语工程师视角</div>
+        </div>
+        <div class="mix-row">
+          <div class="mix-chip">Artifact → <strong>产出物</strong></div>
+          <div class="mix-chip">Sandbox → <strong>沙盒</strong></div>
+          <div style="flex-basis:100%;height:0"></div>
+          <div class="mix-chip-keep">Agent</div>
+          <div class="mix-chip-keep">Skill</div>
+          <div class="mix-chip-keep">Diff</div>
+          <div class="mix-chip-keep">MCP</div>
+          <span style="font-size:21px;font-weight:700;color:var(--muted);margin-left:6px">保留英文</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SCENE 4 (31 - 44s): 3-Layer Architecture ================= -->
+  <section class="scene" id="scene-4">
+    <div class="kicker kicker-green" id="s4-kicker">工程化底层设计</div>
+    <h1 class="headline" id="s4-title">三层原生架构，无损直出、<span class="accent-green">零卡顿</span></h1>
+
+    <div class="arch-wrap">
+      <!-- Layer 1 -->
+      <div class="card arch-card" id="s4-l1">
+        <div class="layer-pill icon-blue">LAYER 01</div>
+        <div class="icon-badge icon-blue">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="12 2 2 7 12 12 22 7 12 2"/>
+            <polyline points="2 17 12 22 22 17"/>
+            <polyline points="2 12 12 17 22 12"/>
+          </svg>
+        </div>
+        <div class="arch-title">原生直出</div>
+        <div class="arch-desc">本地回环合并官方 <span class="inline-code">zh-CN.json</span> 与精修词典，渲染前直出，零 DOM 闪烁。</div>
+        <div class="arch-foot">
+          <span class="mini-tag" style="color:var(--blue);background:var(--blue-soft);border-color:var(--blue-border)">7,311 原生词条</span>
+          <span class="mini-tag">零闪烁</span>
+        </div>
+      </div>
+
+      <!-- Connector 1 -->
+      <div class="arch-connector">
+        <svg width="102" height="44" viewBox="0 0 102 44">
+          <line x1="6" y1="22" x2="88" y2="22" stroke="#CBD5E1" stroke-width="4" stroke-linecap="round"/>
+          <polyline points="78 12 90 22 78 32" fill="none" stroke="#94A3B8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle id="flow-dot-1" cx="14" cy="22" r="7" fill="#1A73E8"/>
+          <circle id="flow-dot-1b" cx="44" cy="22" r="5" fill="#1A73E8" opacity="0.45"/>
+        </svg>
+      </div>
+
+      <!-- Layer 2 -->
+      <div class="card arch-card" id="s4-l2">
+        <div class="layer-pill icon-green">LAYER 02</div>
+        <div class="icon-badge icon-green">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <polyline points="9 12 11 14 15 10"/>
+          </svg>
+        </div>
+        <div class="arch-title">零误伤兜底</div>
+        <div class="arch-desc">锁定 <span class="inline-code">lang="zh-CN"</span>，仅 168 条多词硬编码；代码、终端与 AI 回复物理隔离。</div>
+        <div class="arch-foot">
+          <span class="mini-tag" style="color:var(--green);background:var(--green-soft);border-color:var(--green-border)">物理隔离保护</span>
+          <span class="mini-tag">0 单词误伤</span>
+        </div>
+      </div>
+
+      <!-- Connector 2 -->
+      <div class="arch-connector">
+        <svg width="102" height="44" viewBox="0 0 102 44">
+          <line x1="6" y1="22" x2="88" y2="22" stroke="#CBD5E1" stroke-width="4" stroke-linecap="round"/>
+          <polyline points="78 12 90 22 78 32" fill="none" stroke="#94A3B8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle id="flow-dot-2" cx="14" cy="22" r="7" fill="#1E8E3E"/>
+          <circle id="flow-dot-2b" cx="44" cy="22" r="5" fill="#1E8E3E" opacity="0.45"/>
+        </svg>
+      </div>
+
+      <!-- Layer 3 -->
+      <div class="card arch-card" id="s4-l3">
+        <div class="layer-pill icon-amber">LAYER 03</div>
+        <div class="icon-badge icon-amber">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="3"/>
+            <line x1="3" y1="9" x2="21" y2="9"/>
+            <line x1="9" y1="21" x2="9" y2="9"/>
+          </svg>
+        </div>
+        <div class="arch-title">15 模块壳层</div>
+        <div class="arch-desc">托盘、右键菜单、窗口提示、退出确认与更新弹窗全部深度汉化覆盖。</div>
+        <div class="arch-foot">
+          <span class="mini-tag" style="color:var(--amber-dark);background:var(--amber-soft);border-color:var(--amber-border)">主进程全覆盖</span>
+          <span class="mini-tag">统一体验</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="arch-bottom-strip" id="s4-strip">
+      <div class="trust-pill">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1E8E3E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        纯本地注入不联网
+      </div>
+      <div class="trust-pill">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1A73E8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        SHA256 完整性校验
+      </div>
+      <div class="trust-pill">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#B06000" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        原版备份秒级还原
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SCENE 5 (44 - 54s): Hot-Reload Demo ================= -->
+  <section class="scene" id="scene-5">
+    <div class="kicker kicker-amber" id="s5-kicker">打开热改词典.bat · 实时定制</div>
+    <h1 class="headline" id="s5-title">哪句不顺眼？改完 <span class="accent-blue mono">Ctrl + R</span> 秒生效</h1>
+
+    <div class="hot-stage">
+      <!-- Left: JSON Override Editor -->
+      <div class="card window-card" id="s5-left">
+        <div class="win-chrome">
+          <div class="win-dot" style="background:#FF5F56"></div>
+          <div class="win-dot" style="background:#FFBD2E"></div>
+          <div class="win-dot" style="background:#27C93F"></div>
+          <div class="win-title">agy-zh-overrides.json</div>
+          <div class="win-badge icon-blue" id="s5-save-badge">已保存</div>
+        </div>
+        <div class="editor-body">
+          <div class="code-line"><span class="ln">1</span><span class="tok-punc">{</span></div>
+          <div class="code-line"><span class="ln">2</span>  <span class="tok-cmt">// 随时覆盖任意词条，无需重打包</span></div>
+          <div class="code-line"><span class="ln">3</span>  <span class="tok-key">"Global"</span><span class="tok-punc">:&nbsp;</span><span class="tok-str">"全局"</span><span class="tok-punc">,</span></div>
+          <div class="code-line edit-line"><span class="ln">4</span>  <span class="tok-key">"Request Review"</span><span class="tok-punc">:&nbsp;</span><span class="tok-str">"<span id="s5-typed">执行前确认</span><span class="caret" id="s5-caret"></span>"</span><span class="tok-punc">,</span></div>
+          <div class="code-line"><span class="ln">5</span>  <span class="tok-key">"Artifact"</span><span class="tok-punc">:&nbsp;</span><span class="tok-str">"产出物"</span></div>
+          <div class="code-line"><span class="ln">6</span><span class="tok-punc">}</span></div>
+        </div>
+        <div class="editor-hint">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1A73E8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+          由 <span class="inline-code">打开热改词典.bat</span> 一键打开编辑
+        </div>
+      </div>
+
+      <!-- Center: Tactile Ctrl+R -->
+      <div class="keycap-hub">
+        <div id="key-ripple"></div>
+        <div id="key-group">
+          <div class="keycap" id="key-ctrl">Ctrl</div>
+          <div class="key-plus">+</div>
+          <div class="keycap" id="key-r">R</div>
+        </div>
+        <div id="key-status">等待刷新</div>
+      </div>
+
+      <!-- Right: Antigravity Live UI Preview -->
+      <div class="card window-card" id="s5-right">
+        <div class="win-chrome">
+          <div class="win-dot" style="background:#CBD5E1"></div>
+          <div class="win-dot" style="background:#CBD5E1"></div>
+          <div class="win-dot" style="background:#CBD5E1"></div>
+          <div class="win-title">Antigravity 设置面板</div>
+          <div class="win-badge icon-green" id="s5-reload-pill" style="opacity:0">已热重载</div>
+        </div>
+        <div class="mock-body">
+          <div class="mock-header">
+            <div class="mock-title">Agent 执行策略</div>
+            <span style="font-size:18px;font-weight:700;color:var(--green);background:var(--green-soft);padding:6px 14px;border-radius:999px;border:1px solid var(--green-border)">实时预览</span>
+          </div>
+
+          <div class="mock-row mock-row-active" id="s5-live-row">
+            <div>
+              <div class="mock-row-name">终端命令策略</div>
+              <div class="mock-row-sub">控制命令执行前的确认方式</div>
+            </div>
+            <div class="mock-select" id="s5-live-pill">执行前确认</div>
+          </div>
+
+          <div class="mock-row" style="opacity:0.78">
+            <div>
+              <div class="mock-row-name">默认作用域</div>
+              <div class="mock-row-sub">当前规则生效范围</div>
+            </div>
+            <div class="mock-select" style="background:var(--surface);color:var(--ink-2);border-color:var(--border)">全局</div>
+          </div>
+
+          <div class="mock-footer">
+            <span>无需重启进程 · 无需重打包</span>
+            <span style="color:var(--blue);font-weight:700" id="s5-latency">Ctrl + R 即时生效</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SCENE 6 (54 - 64s): Zero-Python Portable & Anti-Update ================= -->
+  <section class="scene" id="scene-6">
+    <div class="kicker kicker-blue" id="s6-kicker">开箱即用 · 长期省心</div>
+    <h1 class="headline" id="s6-title">免 Python 解压即用，<span class="accent-blue">无惧官方更新</span></h1>
+
+    <div class="s6-layout">
+      <!-- Minimal folder card -->
+      <div class="card folder-card" id="s6-folder">
+        <div class="folder-head">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="#E8F0FE" stroke="#1A73E8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
+          </svg>
+          <span class="folder-name">AGY-ZH\</span>
+          <span class="folder-pill">零依赖绿色版 · 解压直接双击</span>
+        </div>
+        <div class="scripts-grid">
+          <div class="script-tile" id="s6-sc1">
+            <div class="script-icon icon-blue">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <div class="script-name">apply-zh.bat</div>
+            <div class="script-desc">一键应用中文补丁并自动备份原版</div>
+          </div>
+          <div class="script-tile" id="s6-sc2">
+            <div class="script-icon icon-green">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            </div>
+            <div class="script-name">launch-agy-zh.bat</div>
+            <div class="script-desc">秒检更新覆盖，自动续补并启动</div>
+          </div>
+          <div class="script-tile" id="s6-sc3">
+            <div class="script-icon icon-amber">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+            </div>
+            <div class="script-name">打开热改词典.bat</div>
+            <div class="script-desc">自定义覆盖词条，Ctrl + R 即刻生效</div>
+          </div>
+          <div class="script-tile" id="s6-sc4">
+            <div class="script-icon icon-red">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+            </div>
+            <div class="script-name">restore-en.bat</div>
+            <div class="script-desc">随时一键无损还原官方英文原版</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4-step Anti-Update Timeline -->
+      <div class="card timeline-card" id="s6-tl">
+        <div class="tl-label">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1E8E3E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          官方更新自愈流程
+        </div>
+        <div class="tl-track">
+          <div class="tl-line-bg"></div>
+          <div class="tl-line-fill" id="s6-tl-fill"></div>
+
+          <div class="tl-step" id="s6-st1">
+            <div class="tl-node" id="s6-nd1">1</div>
+            <div class="tl-step-title">AGY 自动更新</div>
+            <div class="tl-step-sub">官方覆盖核心 app.asar</div>
+          </div>
+          <div class="tl-step" id="s6-st2">
+            <div class="tl-node" id="s6-nd2">2</div>
+            <div class="tl-step-title">2.5ms 秒检发现覆盖</div>
+            <div class="tl-step-sub">启动器校验签名标记</div>
+          </div>
+          <div class="tl-step" id="s6-st3">
+            <div class="tl-node" id="s6-nd3">3</div>
+            <div class="tl-step-title">自动重打补丁</div>
+            <div class="tl-step-sub">无感合并保留热改词典</div>
+          </div>
+          <div class="tl-step" id="s6-st4">
+            <div class="tl-node" id="s6-nd4">4</div>
+            <div class="tl-step-title">直接启动中文版</div>
+            <div class="tl-step-sub">无需人工再次介入</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SCENE 7 (64 - 72s): Closing Lockup & CTA ================= -->
+  <section class="scene" id="scene-7">
+    <div id="s7-dots">
+      <i style="background:#1A73E8"></i>
+      <i style="background:#D93025"></i>
+      <i style="background:#F9AB00"></i>
+      <i style="background:#1E8E3E"></i>
+    </div>
+    <div id="s7-logo"><span>AGY-</span><span class="zh-part">ZH</span></div>
+    <div id="s7-subtitle">Antigravity 上下文精修汉化工具 · 随时一键还原</div>
+    <div id="s7-cta">
+      <div id="s7-cta-sheen"></div>
+      <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+        <polyline points="7 10 12 15 17 10"/>
+        <line x1="12" y1="15" x2="12" y2="3"/>
+      </svg>
+      <span>下载与开源链接见置顶评论</span>
+    </div>
+    <div id="s7-footer">
+      <span>Windows 免环境绿色版</span>
+      <span class="sep"></span>
+      <span>本地动态补丁</span>
+      <span class="sep"></span>
+      <span>不含专有文件</span>
+    </div>
+  </section>
+
+  <!-- Bottom progress hairline -->
+  <div id="progress-track">
+    <div id="progress-fill"></div>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  const TOTAL_DUR = 72.0;
+  const SCENES = [
+    { id: "scene-1", start: 0.0,  end: 9.0,  label: "01 / 07" },
+    { id: "scene-2", start: 9.0,  end: 18.0, label: "02 / 07" },
+    { id: "scene-3", start: 18.0, end: 31.0, label: "03 / 07" },
+    { id: "scene-4", start: 31.0, end: 44.0, label: "04 / 07" },
+    { id: "scene-5", start: 44.0, end: 54.0, label: "05 / 07" },
+    { id: "scene-6", start: 54.0, end: 64.0, label: "06 / 07" },
+    { id: "scene-7", start: 64.0, end: 72.0, label: "07 / 07" }
+  ];
+
+  // Pure easing utilities
+  function clamp(v, lo, hi) {
+    return v < lo ? lo : (v > hi ? hi : v);
+  }
+  function prog(t, start, dur) {
+    return clamp((t - start) / dur, 0, 1);
+  }
+  function easeOutCubic(x) {
+    x = clamp(x, 0, 1);
+    return 1 - Math.pow(1 - x, 3);
+  }
+  function easeInOutCubic(x) {
+    x = clamp(x, 0, 1);
+    return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+  }
+  function easeOutBack(x) {
+    x = clamp(x, 0, 1);
+    const c1 = 1.45;
+    const c3 = c1 + 1;
+    return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2);
+  }
+  function easeSpring(x) {
+    x = clamp(x, 0, 1);
+    if (x === 0 || x === 1) return x;
+    return 1 - Math.exp(-6.5 * x) * Math.cos(6.0 * x);
+  }
+
+  function reveal(el, p, dy, scaleFrom) {
+    if (!el) return;
+    const e = easeOutCubic(p);
+    const y = (1 - e) * (dy === undefined ? 28 : dy);
+    const s = scaleFrom === undefined ? 1 : (scaleFrom + (1 - scaleFrom) * easeOutCubic(p));
+    el.style.opacity = e.toFixed(4);
+    el.style.transform = "translate3d(0," + y.toFixed(2) + "px,0) scale(" + s.toFixed(4) + ")";
+  }
+
+  function formatInt(n) {
+    return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+  }
+
+  // Element cache
+  const $ = (id) => document.getElementById(id);
+  const orbBlue = $("orb-blue");
+  const orbMint = $("orb-mint");
+  const orbAmber = $("orb-amber");
+  const brandChip = $("brand-chip");
+  const sceneCounter = $("scene-counter");
+  const progressFill = $("progress-fill");
+  const sceneEls = SCENES.map((s) => $(s.id));
+
+  // Scene 1 elements
+  const s1Title1 = $("s1-title-1");
+  const s1Title2 = $("s1-title-2");
+  const s1Cards = [$("s1-c1"), $("s1-c2"), $("s1-c3")];
+
+  // Scene 2 elements
+  const s2Badge = $("s2-badge");
+  const s2HeroWord = $("s2-hero-word");
+  const s2Sub = $("s2-subtitle");
+  const s2Cards = [$("s2-m1"), $("s2-m2"), $("s2-m3"), $("s2-m4")];
+  const s2N1 = $("s2-n1"), s2N2 = $("s2-n2"), s2N3 = $("s2-n3"), s2N4 = $("s2-n4");
+
+  // Scene 3 elements
+  const s3Kicker = $("s3-kicker"), s3Title = $("s3-title");
+  const s3Cards = [$("s3-d1"), $("s3-d2"), $("s3-d3"), $("s3-d4")];
+
+  // Scene 4 elements
+  const s4Kicker = $("s4-kicker"), s4Title = $("s4-title");
+  const s4Layers = [$("s4-l1"), $("s4-l2"), $("s4-l3")];
+  const s4Strip = $("s4-strip");
+  const flow1 = $("flow-dot-1"), flow1b = $("flow-dot-1b");
+  const flow2 = $("flow-dot-2"), flow2b = $("flow-dot-2b");
+
+  // Scene 5 elements
+  const s5Kicker = $("s5-kicker"), s5Title = $("s5-title");
+  const s5Left = $("s5-left"), s5Right = $("s5-right");
+  const s5Typed = $("s5-typed"), s5Caret = $("s5-caret");
+  const s5SaveBadge = $("s5-save-badge");
+  const keyCtrl = $("key-ctrl"), keyR = $("key-r"), keyRipple = $("key-ripple"), keyStatus = $("key-status");
+  const s5ReloadPill = $("s5-reload-pill"), s5LiveRow = $("s5-live-row"), s5LivePill = $("s5-live-pill"), s5Latency = $("s5-latency");
+
+  // Scene 6 elements
+  const s6Kicker = $("s6-kicker"), s6Title = $("s6-title");
+  const s6Folder = $("s6-folder"), s6Tl = $("s6-tl");
+  const s6Scripts = [$("s6-sc1"), $("s6-sc2"), $("s6-sc3"), $("s6-sc4")];
+  const s6TlFill = $("s6-tl-fill");
+  const s6Steps = [$("s6-st1"), $("s6-st2"), $("s6-st3"), $("s6-st4")];
+  const s6Nodes = [$("s6-nd1"), $("s6-nd2"), $("s6-nd3"), $("s6-nd4")];
+
+  // Scene 7 elements
+  const s7Dots = $("s7-dots"), s7Logo = $("s7-logo"), s7Sub = $("s7-subtitle");
+  const s7Cta = $("s7-cta"), s7Sheen = $("s7-cta-sheen"), s7Footer = $("s7-footer");
+
+  function renderAt(rawT) {
+    const t = clamp(Number(rawT) || 0, 0, TOTAL_DUR);
+
+    // Subtle animated ambient gradient orbs
+    orbBlue.style.transform =
+      "translate3d(" + (Math.sin(t * 0.22) * 55).toFixed(1) + "px," + (Math.cos(t * 0.17) * 38).toFixed(1) + "px,0)";
+    orbMint.style.transform =
+      "translate3d(" + (Math.cos(t * 0.20) * 62).toFixed(1) + "px," + (Math.sin(t * 0.16) * 44).toFixed(1) + "px,0)";
+    orbAmber.style.transform =
+      "translate3d(" + (Math.sin(t * 0.18 + 1.2) * 48).toFixed(1) + "px," + (Math.cos(t * 0.21 + 0.8) * 34).toFixed(1) + "px,0)";
+
+    // Progress hairline
+    progressFill.style.width = ((t / TOTAL_DUR) * 100).toFixed(3) + "%";
+
+    // Top chrome visibility + scene counter
+    let activeIdx = 0;
+    for (let i = 0; i < SCENES.length; i++) {
+      if (t >= SCENES[i].start) activeIdx = i;
+    }
+    sceneCounter.textContent = SCENES[activeIdx].label;
+    // Fade top-left brand chip softly on hero logo scenes (2 and 7)
+    const hideBrand = (activeIdx === 1 || activeIdx === 6) ? 0.0 : 1.0;
+    const hideCounter = (activeIdx === 6) ? 0.0 : 1.0;
+    brandChip.style.opacity = hideBrand.toFixed(3);
+    sceneCounter.style.opacity = hideCounter.toFixed(3);
+
+    // Cross-fade scene containers cleanly
+    const fadeInDur = 0.50;
+    const fadeOutDur = 0.42;
+    for (let i = 0; i < SCENES.length; i++) {
+      const s = SCENES[i];
+      const el = sceneEls[i];
+      let alpha = 0;
+      let y = 0;
+      if (i === 0) {
+        if (t < s.end - fadeOutDur) {
+          alpha = 1;
+        } else if (t < s.end + 0.15) {
+          const p = prog(t, s.end - fadeOutDur, fadeOutDur + 0.15);
+          alpha = 1 - easeInOutCubic(p);
+          y = -18 * easeInOutCubic(p);
+        }
+      } else if (i === SCENES.length - 1) {
+        if (t >= s.start - 0.18) {
+          const p = prog(t, s.start - 0.18, fadeInDur + 0.15);
+          alpha = easeOutCubic(p);
+          y = (1 - easeOutCubic(p)) * 18;
+        }
+      } else {
+        if (t >= s.start - 0.18 && t < s.end + 0.18) {
+          const pIn = prog(t, s.start - 0.18, fadeInDur);
+          const pOut = prog(t, s.end - fadeOutDur, fadeOutDur + 0.18);
+          alpha = Math.min(easeOutCubic(pIn), 1 - easeInOutCubic(pOut));
+          y = (1 - easeOutCubic(pIn)) * 18 - easeInOutCubic(pOut) * 16;
+        }
+      }
+      el.style.opacity = alpha.toFixed(4);
+      el.style.visibility = alpha > 0.002 ? "visible" : "hidden";
+      el.style.transform = "translate3d(0," + y.toFixed(2) + "px,0)";
+    }
+
+    // ---- Scene 1 (0 - 9s): Pain Points ----
+    if (t < 9.4) {
+      reveal(s1Title1, prog(t, 0.25, 0.70), 22);
+      reveal(s1Title2, prog(t, 1.05, 0.78), 26);
+      s1Cards.forEach((c, idx) => {
+        reveal(c, prog(t, 2.05 + idx * 0.42, 0.78), 38, 0.96);
+      });
+    }
+
+    // ---- Scene 2 (9 - 18s): Hero Reveal ----
+    if (t >= 8.7 && t < 18.4) {
+      reveal(s2Badge, prog(t, 9.20, 0.65), 18, 0.94);
+      const hp = easeOutBack(prog(t, 9.45, 0.82));
+      s2HeroWord.style.opacity = easeOutCubic(prog(t, 9.40, 0.55)).toFixed(4);
+      s2HeroWord.style.transform = "translate3d(0," + ((1 - hp) * 24).toFixed(2) + "px,0) scale(" + (0.90 + 0.10 * hp).toFixed(4) + ")";
+      reveal(s2Sub, prog(t, 9.95, 0.70), 20);
+
+      s2Cards.forEach((c, idx) => {
+        reveal(c, prog(t, 10.45 + idx * 0.20, 0.72), 34, 0.95);
+      });
+      // Animated number counters settling nicely before t=13.5s
+      const cP = easeOutCubic(prog(t, 10.55, 2.05));
+      s2N1.textContent = formatInt(7311 * cP);
+      s2N2.textContent = formatInt(400 * cP);
+      s2N3.textContent = formatInt(168 * cP);
+      s2N4.textContent = "0";
+    }
+
+    // ---- Scene 3 (18 - 31s): Contextual Disambiguation ----
+    if (t >= 17.7 && t < 31.4) {
+      reveal(s3Kicker, prog(t, 18.15, 0.58), 16);
+      reveal(s3Title, prog(t, 18.35, 0.72), 22);
+      s3Cards.forEach((c, idx) => {
+        reveal(c, prog(t, 19.15 + idx * 0.55, 0.78), 32, 0.96);
+      });
+    }
+
+    // ---- Scene 4 (31 - 44s): 3-Layer Native Architecture ----
+    if (t >= 30.7 && t < 44.4) {
+      reveal(s4Kicker, prog(t, 31.15, 0.58), 16);
+      reveal(s4Title, prog(t, 31.35, 0.72), 22);
+      s4Layers.forEach((l, idx) => {
+        reveal(l, prog(t, 32.05 + idx * 0.48, 0.78), 34, 0.96);
+      });
+      reveal(s4Strip, prog(t, 34.0, 0.75), 22);
+
+      // Continuous flowing dots along connectors
+      const pFlow1 = ((t - 31.0) * 0.85) % 1;
+      const pFlow1b = ((t - 31.0) * 0.85 + 0.5) % 1;
+      flow1.setAttribute("cx", (12 + pFlow1 * 72).toFixed(1));
+      flow1.setAttribute("opacity", Math.sin(pFlow1 * Math.PI).toFixed(3));
+      flow1b.setAttribute("cx", (12 + pFlow1b * 72).toFixed(1));
+      flow1b.setAttribute("opacity", (Math.sin(pFlow1b * Math.PI) * 0.6).toFixed(3));
+
+      const pFlow2 = ((t - 31.0) * 0.85 + 0.25) % 1;
+      const pFlow2b = ((t - 31.0) * 0.85 + 0.75) % 1;
+      flow2.setAttribute("cx", (12 + pFlow2 * 72).toFixed(1));
+      flow2.setAttribute("opacity", Math.sin(pFlow2 * Math.PI).toFixed(3));
+      flow2b.setAttribute("cx", (12 + pFlow2b * 72).toFixed(1));
+      flow2b.setAttribute("opacity", (Math.sin(pFlow2b * Math.PI) * 0.6).toFixed(3));
+    }
+
+    // ---- Scene 5 (44 - 54s): Hot-Reload Dictionary Demo ----
+    if (t >= 43.7 && t < 54.4) {
+      reveal(s5Kicker, prog(t, 44.15, 0.55), 16);
+      reveal(s5Title, prog(t, 44.32, 0.68), 22);
+      reveal(s5Left, prog(t, 44.80, 0.72), 28, 0.97);
+      reveal(s5Right, prog(t, 45.05, 0.72), 28, 0.97);
+
+      // Deterministic typing animation:
+      // 44.0 - 45.7: "执行前确认"
+      // 45.7 - 46.6: delete 5 chars
+      // 46.6 - 48.2: type "先问我再执行"
+      const oldTxt = "执行前确认";
+      const newTxt = "先问我再执行";
+      let displayTxt = oldTxt;
+      let isSaving = false;
+      if (t < 45.7) {
+        displayTxt = oldTxt;
+      } else if (t < 46.55) {
+        const delP = prog(t, 45.7, 0.85);
+        const keep = Math.max(0, Math.round(oldTxt.length * (1 - delP)));
+        displayTxt = oldTxt.slice(0, keep);
+      } else if (t < 48.15) {
+        const typeP = prog(t, 46.55, 1.60);
+        const show = Math.min(newTxt.length, Math.max(1, Math.ceil(newTxt.length * typeP)));
+        displayTxt = newTxt.slice(0, show);
+      } else {
+        displayTxt = newTxt;
+        isSaving = t >= 48.35;
+      }
+      s5Typed.textContent = displayTxt;
+      // Blinking caret deterministic
+      const caretOn = (Math.floor(t * 2.4) % 2 === 0) || (t >= 45.7 && t < 48.2);
+      s5Caret.style.opacity = caretOn ? "1" : "0.18";
+
+      if (t >= 45.7 && t < 48.35) {
+        s5SaveBadge.textContent = "编辑中…";
+        s5SaveBadge.className = "win-badge icon-amber";
+      } else if (isSaving) {
+        s5SaveBadge.textContent = "已保存";
+        s5SaveBadge.className = "win-badge icon-green";
+      } else {
+        s5SaveBadge.textContent = "已就绪";
+        s5SaveBadge.className = "win-badge icon-blue";
+      }
+
+      // Tactile Ctrl+R keycap press peaking around t=49.2s
+      const press = Math.exp(-Math.pow((t - 49.20) / 0.14, 2));
+      const keyShiftY = press * 7;
+      const borderBot = Math.max(2, 8 - press * 6);
+      const glow = press > 0.05 ? "0 0 0 " + (press * 8).toFixed(1) + "px rgba(26,115,232," + (press * 0.18).toFixed(3) + "), 0 12px 24px rgba(15,23,42,0.08)" : "0 12px 24px rgba(15,23,42,0.08)";
+      const activeKey = press > 0.15;
+
+      [keyCtrl, keyR].forEach((k) => {
+        k.style.transform = "translate3d(0," + keyShiftY.toFixed(2) + "px,0)";
+        k.style.borderBottomWidth = borderBot.toFixed(1) + "px";
+        k.style.boxShadow = glow;
+        k.style.borderColor = activeKey ? "#1A73E8" : "#CBD5E1";
+        k.style.color = activeKey ? "#1A73E8" : "#111827";
+      });
+
+      // Ripple expanding outward from t=49.15s -> 50.35s
+      if (t >= 49.15 && t <= 50.45) {
+        const rp = prog(t, 49.15, 1.30);
+        const rScale = 0.65 + easeOutCubic(rp) * 1.15;
+        keyRipple.style.transform = "scale(" + rScale.toFixed(3) + ")";
+        keyRipple.style.opacity = ((1 - rp) * 0.55).toFixed(3);
+      } else {
+        keyRipple.style.opacity = "0";
+      }
+
+      // Right Antigravity UI switches instantly right after Ctrl+R (t >= 49.25)
+      if (t >= 49.25) {
+        const flashP = prog(t, 49.25, 0.55);
+        const popS = 0.96 + 0.04 * easeSpring(flashP);
+        keyStatus.textContent = "已触发热重载";
+        keyStatus.style.background = "#E6F4EA";
+        keyStatus.style.color = "#1E8E3E";
+        keyStatus.style.borderColor = "#BCE3C6";
+
+        s5ReloadPill.style.opacity = easeOutCubic(prog(t, 49.28, 0.35)).toFixed(3);
+        s5ReloadPill.textContent = "已热重载 · 12ms";
+
+        s5LivePill.textContent = newTxt;
+        s5LivePill.style.background = "#E6F4EA";
+        s5LivePill.style.color = "#1E8E3E";
+        s5LivePill.style.borderColor = "#BCE3C6";
+        s5LivePill.style.transform = "scale(" + popS.toFixed(4) + ")";
+
+        s5LiveRow.style.borderColor = "#1E8E3E";
+        s5LiveRow.style.background = "#F2FBF5";
+        s5Latency.textContent = "已实时更新！";
+        s5Latency.style.color = "#1E8E3E";
+      } else {
+        keyStatus.textContent = t >= 48.3 ? "按 Ctrl + R 刷新" : "等待编辑完成";
+        keyStatus.style.background = t >= 48.3 ? "#E8F0FE" : "#F1F5F9";
+        keyStatus.style.color = t >= 48.3 ? "#1A73E8" : "#5F6368";
+        keyStatus.style.borderColor = t >= 48.3 ? "#C2D7FA" : "#E2E8F0";
+
+        s5ReloadPill.style.opacity = "0";
+        s5LivePill.textContent = oldTxt;
+        s5LivePill.style.background = "#E8F0FE";
+        s5LivePill.style.color = "#1A73E8";
+        s5LivePill.style.borderColor = "#C2D7FA";
+        s5LivePill.style.transform = "scale(1)";
+
+        s5LiveRow.style.borderColor = "#E2E8F0";
+        s5LiveRow.style.background = "#F8FAFC";
+        s5Latency.textContent = "Ctrl + R 即时生效";
+        s5Latency.style.color = "#1A73E8";
+      }
+    }
+
+    // ---- Scene 6 (54 - 64s): Portable & Anti-Update ----
+    if (t >= 53.7 && t < 64.4) {
+      reveal(s6Kicker, prog(t, 54.15, 0.55), 16);
+      reveal(s6Title, prog(t, 54.35, 0.68), 22);
+      reveal(s6Folder, prog(t, 54.90, 0.72), 28, 0.98);
+      s6Scripts.forEach((sc, idx) => {
+        reveal(sc, prog(t, 55.20 + idx * 0.16, 0.60), 20, 0.96);
+      });
+      reveal(s6Tl, prog(t, 55.75, 0.72), 28, 0.98);
+
+      // Animate 4-step timeline progression between 56.2 and 59.0
+      const lineP = easeInOutCubic(prog(t, 56.3, 2.5));
+      s6TlFill.style.width = (lineP * 76).toFixed(2) + "%";
+
+      const nodeThresholds = [56.2, 57.0, 57.8, 58.6];
+      const nodeColors = ["#F9AB00", "#1A73E8", "#1A73E8", "#1E8E3E"];
+      const nodeBg = ["#FEF7E0", "#E8F0FE", "#E8F0FE", "#E6F4EA"];
+      nodeThresholds.forEach((th, idx) => {
+        const active = t >= th;
+        const ap = easeOutBack(prog(t, th, 0.42));
+        s6Steps[idx].style.opacity = (0.35 + 0.65 * easeOutCubic(prog(t, th - 0.35, 0.45))).toFixed(3);
+        const nd = s6Nodes[idx];
+        if (active) {
+          nd.style.borderColor = nodeColors[idx];
+          nd.style.background = nodeBg[idx];
+          nd.style.color = idx === 0 ? "#B06000" : nodeColors[idx];
+          nd.style.transform = "scale(" + (0.94 + 0.08 * ap).toFixed(4) + ")";
+          if (idx === 3) {
+            nd.innerHTML = '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
+          } else {
+            nd.textContent = String(idx + 1);
+          }
+        } else {
+          nd.style.borderColor = "#E2E8F0";
+          nd.style.background = "#FFFFFF";
+          nd.style.color = "#5F6368";
+          nd.style.transform = "scale(1)";
+          nd.textContent = String(idx + 1);
+        }
+      });
+    }
+
+    // ---- Scene 7 (64 - 72s): Closing Lockup & CTA ----
+    if (t >= 63.7) {
+      reveal(s7Dots, prog(t, 64.20, 0.65), 16, 0.88);
+      const lp = easeOutBack(prog(t, 64.45, 0.85));
+      s7Logo.style.opacity = easeOutCubic(prog(t, 64.40, 0.55)).toFixed(4);
+      s7Logo.style.transform = "translate3d(0," + ((1 - lp) * 24).toFixed(2) + "px,0) scale(" + (0.91 + 0.09 * lp).toFixed(4) + ")";
+      reveal(s7Sub, prog(t, 65.00, 0.72), 20);
+      reveal(s7Cta, prog(t, 65.50, 0.76), 24, 0.93);
+      reveal(s7Footer, prog(t, 66.05, 0.70), 16);
+
+      // Gentle sheen sweep across CTA pill
+      const sheenP = prog(t, 66.8, 1.35);
+      if (t >= 66.8 && t <= 68.2) {
+        s7Sheen.style.left = (-40 + sheenP * 185).toFixed(1) + "%";
+        s7Sheen.style.opacity = "1";
+      } else {
+        s7Sheen.style.opacity = "0";
+      }
+    }
+  }
+
+  window.TOTAL_DURATION = TOTAL_DUR;
+  window.renderAt = renderAt;
+  renderAt(0);
+})();
+</script>
+</body>
+</html>
