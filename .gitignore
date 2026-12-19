@@ -1,0 +1,25 @@
+# Proprietary / generated ASAR files — NEVER commit
+*.asar
+*.asar.zh
+*.asar.bak
+*.asar.bak.version
+*.asar.tmp
+
+# PyInstaller & release outputs
+build/
+dist/
+dist_release/
+*.spec
+_staging/
+__pycache__/
+*.py[cod]
+
+# Local user overrides & OS junk
+agy-zh-overrides.json
+.DS_Store
+Thumbs.db
+*.log
+
+# Reproducible video build artifacts
+video/bgm.wav
+video/preview_frames/
